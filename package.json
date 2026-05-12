@@ -1,0 +1,20 @@
+{
+  "name": "mindreader-game",
+  "version": "1.0.0",
+  "description": "Enhanced MindReader - 20 question fruit guessing game",
+  "main": "index.html",
+  "scripts": {
+    "live-server": "live-server src --port=8080 --host=localhost --open=true",
+    "live-dev": "live-server src --port=8080 --host=localhost --open=true --watch",
+    "start": "npm run live-server",
+    "dev": "npm run live-dev"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "author": "BCA Project",
+  "license": "MIT",
+  "repository": {
+    "type": "local"
+  }
+}

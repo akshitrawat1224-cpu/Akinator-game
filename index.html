@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindReader Beta v0.1 | Guess Your Character</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🔮</div>
+                <h1> Akinator MindReader</h1>
+                <span class="beta-badge">BETA v0.1</span>
+            </div>
+            <p class="tagline">I can read your mind... Think of a fruit!</p>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-area">
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="screen active">
+                <div class="character-display">
+                    <div class="thinking-orb">
+                        <span>🧠</span>
+                    </div>
+                </div>
+                <h2>Welcome, Challenger!</h2>
+                <p>Think, I will guess.</p>
+                <button id="start-btn" class="btn btn-primary">
+                    <span>Start Game</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M8 5v14l11-7z"/>
+                    </svg>
+                </button>
+                <div class="stats-preview">
+                    <div class="stat">
+                        <span id="total-characters">0</span>
+                        <label>Characters Known</label>
+                    </div>
+                    <div class="stat">
+                        <span id="games-played">0</span>
+                        <label>Games Played</label>
+                    </div>
+                    <div class="stat">
+                        <span id="win-rate">0%</span>
+                        <label>Win Rate</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Screen -->
+            <div id="question-screen" class="screen">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="question-counter">Question 1/20</span>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question-number" id="q-number">Q1</div>
+                    <h2 id="question-text">Loading question...</h2>
+                </div>
+
+                <div class="answer-buttons">
+                    <button class="btn btn-answer" data-answer="yes">
+                        <span class="answer-icon">✓</span>
+                        Yes
+                    </button>
+                    <button class="btn btn-answer" data-answer="probably_yes">
+                        <span class="answer-icon">◐</span>
+                        Probably Yes
+                    </button>
+                    <button class="btn btn-answer" data-answer="dont_know">
+                        <span class="answer-icon">?</span>
+                        Don't Know
+                    </button>
+                    <button class="btn btn-answer" data-answer="probably_no">
+                        <span class="answer-icon">◑</span>
+                        Probably No
+                    </button>
+                    <button class="btn btn-answer" data-answer="no">
+                        <span class="answer-icon">✗</span>
+                        No
+                    </button>
+                </div>
+
+                <div class="candidates-preview">
+                    <p>Top candidates: <span id="top-candidates">Analyzing...</span></p>
+                </div>
+            </div>
+
+            <!-- Guess Screen -->
+            <div id="guess-screen" class="screen">
+                <div class="guess-card">
+                    <div class="guess-image" id="guess-image">
+                        <span>🎭</span>
+                    </div>
+                    <div class="confidence-meter">
+                        <div class="confidence-fill" id="confidence-fill"></div>
+                        <span id="confidence-text">95% Confident</span>
+                    </div>
+                    <h2>I think it's...</h2>
+                    <h1 id="guess-name" class="guess-name">Character Name</h1>
+                    <p id="guess-description" class="guess-description">Description of the character</p>
+                </div>
+
+                <div class="guess-buttons">
+                    <button id="correct-btn" class="btn btn-success">
+                        <span>🎉</span> Yes, You Got It!
+                    </button>
+                    <button id="wrong-btn" class="btn btn-danger">
+                        <span>❌</span> No, That's Wrong
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Screen (Win) -->
+            <div id="win-screen" class="screen">
+                <div class="result-animation win">
+                    <div class="confetti"></div>
+                    <span class="result-emoji">🎉</span>
+                </div>
+                <h1>I Knew It!</h1>
+                <p>I guessed your character in <span id="win-questions">0</span> questions!</p>
+                <div class="result-stats">
+                    <div class="stat-card">
+                        <span class="stat-value" id="win-time">0s</span>
+                        <span class="stat-label">Time Taken</span>
+                    </div>
+                </div>
+                <button id="play-again-win" class="btn btn-primary">Play Again</button>
+            </div>
+
+            <!-- Result Screen (Lose / Learn) -->
+            <div id="learn-screen" class="screen">
+                <div class="result-animation lose">
+                    <span class="result-emoji">🤔</span>
+                </div>
+                <h1>You Stumped Me!</h1>
+                <p>Help me learn! Who were you thinking of?</p>
+                
+                <form id="learn-form" class="learn-form">
+                    <div class="form-group">
+                        <label for="char-name">Character Name</label>
+                        <input type="text" id="char-name" placeholder="e.g., Albert Einstein" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="char-description">Brief Description</label>
+                        <input type="text" id="char-description" placeholder="e.g., Famous physicist, developed theory of relativity">
+                    </div>
+                    <div class="form-group">
+                        <label>Answer the key questions about this character:</label>
+                        <div id="learning-questions" class="learning-questions">
+                            <!-- Dynamically filled -->
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>📚</span> Teach Me
+                    </button>
+                </form>
+                
+                <button id="skip-learn" class="btn btn-secondary">Skip & Play Again</button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>MindReader Beta v0.1 | BCA Project</p>
+            <p class="disclaimer">Characters database expands as you play!</p>
+        </footer>
+    </div>
+
+    <script src="characters.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
